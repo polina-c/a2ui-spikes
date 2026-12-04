@@ -9,6 +9,7 @@
 5. Agent prefixes theiits notes with day and time.
 5. If user or agent want deeper discussion, they will open IDEs(vscode) and continue discussion here.
 6. After creating worktree, agent should add commands to open IDE for the worktree.
+7. Do not note which agent is working and keep implementation details agent-agnostic.
 
 ## Workflow
 
