@@ -2,13 +2,14 @@
 
 ## Dashboard
 
-1. Interact with user via dashboard at https://docs.google.com/document/d/1bZdE5FjK73wZLgjEWpb1dKo_pe6DXgEO.
+1. Interact with user via dashboard at https://docs.google.com/document/d/1QKU9wwnhL2nxDay-AIKW-RclwrQbq3DnansmpyYSCgs (a native Google Doc: the Docs connector can't edit Markdown files stored in Drive).
 2. Work with sections 'prs-to-review' and 'prs-to-land'. Each one contain set of per-PR sub-sections.
 3. PR sections are headed with '<note>: [<link-to-pr>][, ][<branch-name>]'.
 4. After the header user and agent are adding very short notes (status/questions/instructions), prefixing them with '<agent: |user: >'.
 5. Agent prefixes theiits notes with day and time.
 5. If user or agent want deeper discussion, they will open IDEs(vscode) and continue discussion here.
 6. After creating worktree, agent should add commands to open IDE for the worktree.
+7. Agent posts each note as soon as the step it reports is done (worktree created, review posted), not in one batch at the end, so the user can follow the progress.
 
 ## Workflow
 
@@ -30,9 +31,12 @@ When user starts the skill, start:
 ## Review PRs
 
 For PRs that need review:
-1. Create worktree and post command to open IDE for it, in Dashboard.
+0. When started reviewing, post note 'started' to dashboard.
 2. Review the PR, post comments to it, and give recommendation on dashboard if the PR should be approved.
+1. Create worktree and post command to open IDE for it, to Dashboard.
 3. When author requested another round, repeat and give status and recommendation again.
+4. Review comments:
+  - Do not ask to split PRs.
 
 ## Land authored PR
 

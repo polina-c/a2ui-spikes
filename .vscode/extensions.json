@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    // Keeps Markdown links working when files move, and inserts links to
+    // files (Alt+M Alt+L).
+    "tarasermolenko.fix-refs-vscode"
+  ]
+}
