@@ -10,6 +10,7 @@
 5. If user or agent want deeper discussion, they will open IDEs(vscode) and continue discussion here.
 6. After creating worktree, agent should add commands to open IDE for the worktree.
 7. Agent posts each note as soon as the step it reports is done (worktree created, review posted), not in one batch at the end, so the user can follow the progress.
+8. Agent watches the dashboard for user notes (prefix 'user:', any case). A user note is new when no agent note follows it in the same PR section. Agent acts on each new user note, then answers it with an agent note, which marks it as handled.
 
 ## Workflow
 
@@ -17,6 +18,9 @@ When user starts the skill, start:
 
 1. Acting on each PR in dashboard, pushing it forward.
 2. Cleaning up local branches and worktrees
+3. Watching the dashboard for new user notes (see Dashboard item 8) until the user says stop: re-read it every 5 minutes. In Claude Code, schedule the check with CronCreate. Its jobs live only in the current session.
+
+Claude Code's auto mode has blocked `gh pr review --approve` and deleting branches or worktrees. When it blocks an action, post a note on the dashboard asking the user to do it or to allow it in settings.
 
 ## Clones
 
