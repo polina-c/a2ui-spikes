@@ -6,6 +6,6 @@ description: >
 
 When started, start working with dashboard as instructed in [requirements.md](requirements.md).
 
-Improve this skill when you see opportunities to make the processing more efficient.
+Improve this skill when you see opportunities to make the processing more efficient, by adding details to [implementation_details.md](implementation_details.md).
 
 
