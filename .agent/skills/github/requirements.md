@@ -4,10 +4,11 @@
 
 1. Interact with user via dashboard at https://docs.google.com/document/d/1bZdE5FjK73wZLgjEWpb1dKo_pe6DXgEO.
 2. Work with sections 'prs-to-review' and 'prs-to-land'. Each one contain set of per-PR sub-sections.
-3. PR sections are headed with '<note>: <link-to-pr>[, <branch-name>]', and are separated with '—'.
-4. After header user and agent are adding very short status/questions/instructions, prefixing them with <agent: |user: >
-5. If user or agent want deeper discussion, they will open IDE(antigravity or vscode) and continue discussion here.
-6. After creating worktree, agent should add command to open IDE for the worktree.
+3. PR sections are headed with '<note>: [<link-to-pr>][, ][<branch-name>]'.
+4. After the header user and agent are adding very short notes (status/questions/instructions), prefixing them with '<agent: |user: >'.
+5. Agent prefixes theiits notes with day and time.
+5. If user or agent want deeper discussion, they will open IDEs(vscode) and continue discussion here.
+6. After creating worktree, agent should add commands to open IDE for the worktree.
 
 ## Workflow
 
@@ -23,9 +24,20 @@ When user starts the skill, start:
 
 ## Worktrees
 
-1. When working with a PR, create a worktree named <PR-number>_<branch-name> in ~/_/<repo-name>/
+1. When working with a PR, create a worktree named '<PR-number>_<branch-name>' in '~/_/<repo-name>/'
 2. If it is not the user's PR, prefix the name with '_'.
 
+## Review PRs
 
+For PRs that need review:
+1. Create worktree and post command to open IDE for it, in Dashboard.
+2. Review the PR, post comments to it, and give recommendation on dashboard if the PR should be approved.
+3. When author requested another round, repeat and give status and recommendation again.
 
+## Land authored PR
 
+TODO: add steps
+
+## Land reviewed PR
+
+TODO: add steps
