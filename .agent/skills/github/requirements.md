@@ -32,10 +32,11 @@ When user starts the skill, start:
 
 For PRs that need review:
 0. When started reviewing, post note 'started' to dashboard.
-2. Review the PR, post comments to it, and give recommendation on dashboard if the PR should be approved.
-1. Create worktree and post command to open IDE for it, to Dashboard.
+1. Review the PR, post comments to it, and give recommendation on dashboard if the PR should be approved.
+2. Create worktree and post command to open IDE for it, to Dashboard.
 3. When author requested another round, repeat and give status and recommendation again.
-4. Review comments:
+4. Do not worry about resolving PR threads.
+5. Review comments:
   - Do not ask to split PRs.
 
 ## Land authored PR
