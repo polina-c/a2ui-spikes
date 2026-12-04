@@ -24,7 +24,7 @@ When user starts the skill, start:
 ## Worktrees
 
 1. When working with a PR, create a worktree named <PR-number>_<branch-name> in ~/_/<repo-name>/
-2. If it is not the user's PR, prefix name with '_'.
+2. If it is not the user's PR, prefix the name with '_'.
 
 
 
