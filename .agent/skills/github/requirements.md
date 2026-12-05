@@ -16,7 +16,9 @@
 
 7. After creating worktree, agent should add a command to open the IDE for the worktree, to the PR section on dashboard, as sub-headers, one per IDE (vscode and antigravity), with font 'Courier New'. 
 
-8. Do not note which agent is working and keep implementation details agent-agnostic.
+8. If worktree does not exist locally, recreate it.
+
+9. Do not note which agent is working and keep implementation details agent-agnostic.
 
 ## Glossary for this skill
 
@@ -74,8 +76,7 @@ TODO: add steps
 ### Worktrees
 
 1. When working with a PR, create a worktree named '<PR-number>_<branch-name>' in '~/_/<repo-name>/'
-2. If it is not the user's PR, prefix the name with '_'.
-3. Delete all worktrees, that are not used for PRs, referenced in the dashboard.
+2. Delete all worktrees, that are not used for PRs, referenced in the dashboard.
 
 ### Branches
 

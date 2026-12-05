@@ -4,19 +4,25 @@ The agent keeps this file. [requirements.md](requirements.md) belongs to the use
 
 ## Dashboard
 
-1. The dashboard link in requirements.md opens `gh.md`, a Markdown file in Drive that holds the link to the dashboard itself, a native Google Doc. Read `gh.md` as text to get that link. Edit only the Doc: the Google Docs API refuses to edit Markdown files.
-2. To check for changes, read the dashboard as plain text through Drive. Read the full document structure (Docs API `documents.get`) only before an edit, for the positions and the `revisionId`.
+1. The dashboard is the native Google Doc that requirements.md links to. Its file ID is the long string after `/d/` in the link.
+2. To check for changes, read the dashboard as plain text through Drive. Read the full document structure (Docs API `documents.get`) only before an edit, for the positions and the `revisionId`. That read is about 15 KB, mostly named-style boilerplate: only `revisionId` and `body.content` (each paragraph's text, `startIndex` and `endIndex`) matter. Read it once per edit, and check the result with the plain-text Drive read, not a second full read.
 3. Send every edit with `writeControl.requiredRevisionId` from a read taken after the last write.
 4. To add a note after a paragraph, insert `"\n" + note` just before that paragraph's newline (its `endIndex - 1`). Inserting at the start of the next paragraph can give the note that paragraph's style, such as a heading. Insert from the bottom of the doc up, so earlier positions stay valid.
 5. Note format: `agent: Dec 4 10:17 <text>`, with the time from `date "+%b %-d %H:%M"`.
-6. Post each note as soon as the step it reports is done (worktree created, review posted), not in one batch at the end. The user follows the progress on the dashboard.
+6. IDE commands go right under the PR header as two plain lines with no prefix, set in Courier New: `code <worktree>` for VS Code and `agy-ide <worktree>` for Antigravity IDE, with the worktree written as `~/_/<repo>/<folder>`. These commands are settled. Don't look them up again, and don't use `agy`: its link points to a file that no longer exists. Lines between the header and the first note are these sub-headers, not notes.
+   One batch per edit, built from the header paragraph's `endIndex` E, with T = `"\ncode <wt>\nagy-ide <wt>"`:
+   - `insertText` T at E - 1.
+   - `updateTextStyle` on [E, E - 1 + len(T)) with `{"weightedFontFamily": {"fontFamily": "Courier New", "weight": 400}}` and `fields: "weightedFontFamily"`.
+   - To replace an old IDE note in the same batch, delete it first. Work from the bottom of the doc up.
+7. Post each note as soon as the step it reports is done (worktree created, review posted), not in one batch at the end. The user follows the progress on the dashboard.
 
 ## Watching for user notes
 
 1. User notes start with `user:` in any case (the user writes `User:`). When you notice a user note without a time, add the time you noticed it after the prefix (`User: Dec 4 10:17 approve`), in the same edit as your answer. For text that occurs exactly once, `replaceAllText` with the paragraph's full text is the simplest edit, and needs no revision guard.
 2. A user note is new when no agent note follows it in the same PR section. Act on it, then answer it with an agent note, which marks it as handled.
 3. After the first pass, re-read the dashboard every 5 minutes until the user says stop, with whatever recurring-task mechanism the agent has. Prefer an off-minute schedule, such as `2-59/5 * * * *` in cron syntax.
-4. On each pass, also check whether requirements.md changed (compare a hash such as `md5 -q`, then read `git diff` for the file). The user edits it while the watch runs. Follow new rules from then on. Don't act on a step that reads as unfinished, such as a sentence that stops partway. Report it in the chat and wait for the next change.
+4. On each pass, also check whether requirements.md changed. Keep a copy of the last version you read in a scratch folder, and diff against that copy. `git diff` shows every change since the last commit, not just the newest one. Update the copy after reading. The user edits the file while the watch runs. Follow new rules from then on. Don't act on a step that reads as unfinished, such as a sentence that stops partway. Report it in the chat and wait for the next change.
+5. Run all of a pass's local checks in one shell call: the requirements diff, plus `git fetch` and `git rev-list --count origin/main..origin/<branch>` for each authored branch, plus `test -d` on each IDE-command folder on the dashboard. Read the dashboard in parallel with it. Recreate a missing worktree from `main/` with `git worktree add ../<folder> <branch>`, fetching the branch first if it's only on `origin`.
 
 ## Reviews
 
