@@ -2,7 +2,7 @@
 
 ## Dashboard
 
-1. Interact with user via dashboard at https://docs.google.com/document/d/1bZdE5FjK73wZLgjEWpb1dKo_pe6DXgEO.
+1. Interact with user via dashboard at https://docs.google.com/document/d/1QKU9wwnhL2nxDay-AIKW-RclwrQbq3DnansmpyYSCgs/edit?tab=t.0.
 
 2. The dashboard contains sections (described in [workflow](#workflow)). Each section contains a set of per-PR sub-sections, separated by empty line.
 
@@ -18,6 +18,11 @@
 
 8. Do not note which agent is working and keep implementation details agent-agnostic.
 
+## Glossary for this skill
+
+- post: write on PR
+- note: write on dashboard, to the PR section
+
 ## Workflow
 
 When user starts the skill, start acting on sections in dashboard, pushing it forward as specified.
@@ -25,11 +30,6 @@ When user starts the skill, start acting on sections in dashboard, pushing it fo
 See per-section details below. If details are under construction marked with TODO, do not guess them.
 
 When startd working on a PR, note 'started' to the dashboard.
-
-## Glossary for this skill
-
-- post: write on PR
-- note: write on dashboard, to the PR section
 
 ### Section `prs-to-review`
 
@@ -44,7 +44,17 @@ For PRs that need review:
 
 ### Section `prs-to-author`
 
-TODO: add steps
+1. User will create sections here, minimally headed '[notes]: <branch-name>', and note 'go' for it.
+2. For each such section, create branch and worktree, and note the command to open IDE.
+3. As soon as something is written to the branch, create a draft PR and add the PR link to the PR section header.
+4. User will work to author the PR, either in IDE, or noting the instructions to you. When working through dashboard, commit and push the changes to the PR. When working in IDE, use user preferences.
+5. When user will note something like 'prepare for review with X'
+  a. Loop through the the steps:
+    - carefully review the PR and push the corrections
+    - post `gemeni/review` and address all the comments
+    - make sure all workflows are passing
+    - if user decision is needed, note the question
+  b. When PR looks good, all comments are addressed, and workflows are green, confirm with user, assign the reviewer X on the PR, draft message to send in chat, and create the section for this PR in `prs-to-merge`.
 
 ### Section `prs-to-merge`
 
