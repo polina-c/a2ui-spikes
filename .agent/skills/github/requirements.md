@@ -42,11 +42,15 @@ For PRs that need review:
 5. Review comments:
   - Do not request to split PRs, in review comments. Instead, confirm with user in notes.
 
-### Land authored PR
+### Section `prs-to-author`
 
 TODO: add steps
 
-### Land reviewed PR
+### Section `prs-to-merge`
+
+TODO: add steps
+
+### Section `requested-reviews`
 
 TODO: add steps
 
