@@ -13,9 +13,10 @@ The agent keeps this file. [requirements.md](requirements.md) belongs to the use
 
 ## Watching for user notes
 
-1. User notes start with `user:` in any case (the user writes `User:`).
+1. User notes start with `user:` in any case (the user writes `User:`). When you notice a user note without a time, add the time you noticed it after the prefix (`User: Dec 4 10:17 approve`), in the same edit as your answer. For text that occurs exactly once, `replaceAllText` with the paragraph's full text is the simplest edit, and needs no revision guard.
 2. A user note is new when no agent note follows it in the same PR section. Act on it, then answer it with an agent note, which marks it as handled.
 3. After the first pass, re-read the dashboard every 5 minutes until the user says stop, with whatever recurring-task mechanism the agent has. Prefer an off-minute schedule, such as `2-59/5 * * * *` in cron syntax.
+4. On each pass, also check whether requirements.md changed (compare a hash such as `md5 -q`, then read `git diff` for the file). The user edits it while the watch runs. Follow new rules from then on. Don't act on a step that reads as unfinished, such as a sentence that stops partway. Report it in the chat and wait for the next change.
 
 ## Reviews
 
@@ -30,8 +31,13 @@ The agent's permission checks may block approving a PR, or deleting branches and
 
 ## Cleanup checks
 
-These are checks, not steps: requirements.md doesn't define the cleanup steps yet.
+requirements.md defines when to delete worktrees and branches. These are the checks that keep that safe.
 
-1. A local branch can be deleted without losing anything when its tip is in `origin/main`, or equals (or is an ancestor of) the head of its merged or closed PR, which GitHub keeps as `refs/pull/<n>/head`. Commits that are only merges of main don't count as unique.
-2. A worktree can be removed when it has no modified or untracked files, and its ignored files are only build output.
-3. Look up each branch's PR with `gh pr list --head <branch> --state all`. On macOS, run it in parallel with `xargs -P 8 -n 1 sh -c '...' _`, not with `-I{}`, which fails on long commands.
+1. Remove a worktree with plain `git worktree remove`, never `--force`. It refuses when there are modified or untracked files, and the branch stays, so no commit is lost. Skip any worktree with changes and ask the user about it in the chat.
+2. A local branch can be deleted without losing anything when its tip is in `origin/main`, or equals (or is an ancestor of) the head of its merged or closed PR, which GitHub keeps as `refs/pull/<n>/head`. Commits that are only merges of main don't count as unique.
+3. A worktree can be removed when it has no modified or untracked files, and its ignored files are only build output.
+4. Look up each branch's PR with `gh pr list --head <branch> --state all`. On macOS, run it in parallel with `xargs -P 8 -n 1 sh -c '...' _`, not with `-I{}`, which fails on long commands.
+5. To find branches whose remote branch was deleted, run `git fetch --all --prune`, then list `git for-each-ref --format='%(refname:short)|%(upstream:track)|%(worktreepath)' refs/heads` and take the `[gone]` rows. A branch without an upstream never had a remote branch, so this rule doesn't cover it. A branch checked out in a worktree can't be deleted until the worktree goes.
+6. Fetch the PR heads with `git fetch origin +refs/pull/<n>/head:refs/remotes/pr/<n>` (one fetch, all refspecs), run check 2, then delete with `git branch -D`. Save each deleted tip SHA to a file first, so a branch can be restored. Afterwards delete the `refs/remotes/pr/*` refs with `xargs -n 1 git update-ref -d`: `update-ref` takes one ref per call.
+7. Write multi-step shell checks as bash scripts in a scratch file. The default shell may be zsh, which doesn't split an unquoted `$var` into words.
+8. When a PR on the dashboard merges or closes, post a note saying so. Its worktree and branch go once the user removes the section.
