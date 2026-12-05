@@ -14,7 +14,7 @@
 
 6. If user or agent want deeper discussion, they will open IDE (vscode or antigravity) and continue discussion here.
 
-7. After creating worktree, agent should add a command to open IDE for the worktree, to the dashboard.
+7. After creating worktree, agent should add a command to open the IDE for the worktree, to the dashboard, with font 'Courier New'.
 
 8. Do not note which agent is working and keep implementation details agent-agnostic.
 
