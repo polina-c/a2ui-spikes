@@ -46,3 +46,11 @@ TODO: add steps
 ## Land reviewed PR
 
 TODO: add steps
+
+## Clean branches
+
+TODO: add steps
+
+## Clean worktrees
+
+TODO: add steps
