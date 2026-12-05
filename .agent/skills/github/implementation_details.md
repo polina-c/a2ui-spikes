@@ -25,6 +25,13 @@ The agent keeps this file. [requirements.md](requirements.md) belongs to the use
 3. Approve only after a `user: approve` note. Before approving, check that the PR head is still the commit you reviewed.
 4. Pin links in review comments to the head commit's SHA, and check that each one resolves before posting.
 
+## Authoring PRs
+
+1. `<user>` in branch names is the GitHub login: `gh api user -q .login` (`polina-c`). A section headed `: samples` gets branch `polina-c/samples`. Check that the name is free locally and on `origin` first.
+2. Create the branch from `origin/main` with its worktree in one step: `git worktree add --no-track -b <branch> ../<branch> origin/main`, run from `main/`. Until a PR exists there's no number for the `<PR-number>_<branch>` name, so name the folder like the branch, as the repo's own worktree rules do.
+3. The user allows pushing a new, empty branch: check with `git merge-base --is-ancestor HEAD origin/main`, then `git push -u origin <branch>`. Commits, and pushes that carry commits, still need the user's go-ahead each time.
+4. On each pass, check each authored branch for commits ahead of `origin/main`. When one has them, open a draft PR and add its link to the section header.
+
 ## Permissions
 
 The agent's permission checks may block approving a PR, or deleting branches and worktrees, when the only instruction is a note on the dashboard. A direct request from the user in the chat has been enough to allow the approval. When an action is blocked, don't look for a way around it: post a note on the dashboard asking the user to confirm in the chat or to do it themselves.
