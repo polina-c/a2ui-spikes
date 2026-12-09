@@ -31,7 +31,9 @@ When user starts the skill, start acting on sections in dashboard, pushing it fo
 
 See per-section details below. If details are under construction marked with TODO, do not guess them.
 
-When startd working on a PR, note 'started' to the dashboard.
+When started working on a PR, note 'started' to the dashboard.
+
+If name of workflow and branch are different, write them as <workflow>/<branch> in the section header.
 
 ### Section `prs-to-review`
 
