@@ -27,16 +27,32 @@ The agent keeps this file. [requirements.md](requirements.md) belongs to the use
 ## Reviews
 
 1. Read the repo's own review skills from the PR worktree first. For a2ui these are `.agents/skills/coding-principles`, `pr-hygiene` and `natural-writing`.
-2. Post the review as a comment, not an approval. The recommendation goes on the dashboard, and the user decides.
+2. Post the review as a comment, not an approval. The recommendation goes on the dashboard, and the user decides. Set the recommendation sentence in bold (for example **Recommend approve.**), and only that sentence, so it stands out in the note.
 3. Approve only after a `user: approve` note. Before approving, check that the PR head is still the commit you reviewed.
 4. Pin links in review comments to the head commit's SHA, and check that each one resolves before posting.
+
+## Requested reviews
+
+1. List the open PRs that request the user's review with `gh search prs --review-requested=@me --state=open --json number,title,author,url,repository`. It finds requests to the user and to the user's teams, across all repositories.
+2. Write one plain paragraph per PR under the `requested-reviews` heading, newest first, as `<author login>, <PR title>: <url>`, with the URL styled as a link. Leave out PRs that have a section in `prs-to-review`.
+3. On each pass, compare the list with the search. Add new PRs and remove ones that are no longer requested, merged or closed. Insert the lines into the empty paragraph right after the heading, not at the end of the heading paragraph, or they take the heading style. Leave the empty paragraphs that come before the next heading.
+
+## Mentions
+
+1. Find candidates with `gh search issues --mentions=@me --include-prs --updated=">=<the date a month ago>" --limit 200 --json number,title,url,repository,updatedAt,state`. It covers all repositories, open and closed items, and mentions in bodies and comments. An item with a mention from the last month was updated in the last month, so the date filter loses nothing.
+2. For each candidate, read the body, the issue comments, and for a PR the reviews and review comments, each with its author, time and reactions, in one GraphQL query. A post mentions the user when its body has `@polina-c` as a whole word and someone else wrote it.
+3. A mention is answered when the user commented anywhere on the item after it, or reacted to the post that holds it. List the item when one of its mentions from the last month is unanswered. Drop items whose unanswered mentions are all older than a month.
+4. Leave out mentions that only quote the user's own old comments, as issues migrated from another repository do (for example foresightmobile/flutter_markdown_plus#75).
+5. Write one plain paragraph per item under the `mentions` heading, newest mention first, as `<url>: <author>, <date>: <summary>`, with the URL styled as a link. Use the month and day. End the summary with "The PR is closed.", "The PR is merged." or "The issue is closed." when the item isn't open. Insert and update the lines as for requested reviews.
 
 ## Authoring PRs
 
 1. `<user>` in branch names is the GitHub login: `gh api user -q .login` (`polina-c`). A section headed `: samples` gets branch `polina-c/samples`. Check that the name is free locally and on `origin` first.
 2. Create the branch from `origin/main` with its worktree in one step: `git worktree add --no-track -b <branch> ../<branch> origin/main`, run from `main/`. Until a PR exists there's no number for the `<PR-number>_<branch>` name, so name the folder like the branch, as the repo's own worktree rules do.
-3. The user allows pushing a new, empty branch: check with `git merge-base --is-ancestor HEAD origin/main`, then `git push -u origin <branch>`. Commits, and pushes that carry commits, still need the user's go-ahead each time.
-4. On each pass, check each authored branch for commits ahead of `origin/main`. When one has them, open a draft PR and add its link to the section header.
+3. The user allows pushing a new, empty branch: check with `git merge-base --is-ancestor HEAD origin/main`, then `git push -u origin <branch>`.
+4. Where requirements.md says to commit or push, as in `prs-to-merge` and in authoring through the dashboard, commit and push without asking first. The user confirmed in the chat that these steps override the global and repo rules against committing. Run format, analysis and tests first, and check that the remote branch head hasn't moved. Changes the user asked for in the IDE still follow the user's preferences.
+5. On each pass, check each authored branch for commits ahead of `origin/main`. When one has them, open a draft PR and add its link to the section header.
+6. When preparing a PR for review, after replying to a Gemini comment, resolve its thread. List the threads with the GraphQL `reviewThreads { id isResolved }` field of the pull request, and resolve each open one with the `resolveReviewThread(input: {threadId: ...})` mutation. Before resolving, check that the thread's last comment is your reply. This doesn't apply to reviews of other people's PRs: requirements.md says not to worry about their threads.
 
 ## Permissions
 

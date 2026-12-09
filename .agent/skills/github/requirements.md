@@ -1,5 +1,12 @@
 # Requirements for agent
 
+## Glossary
+
+**address comments**:
+  - verify if a comment makes sense
+  - if yes, follow recommendation, and reply details
+  - if no, explain why in reply
+
 ## Dashboard
 
 1. Interact with user via dashboard at https://docs.google.com/document/d/1QKU9wwnhL2nxDay-AIKW-RclwrQbq3DnansmpyYSCgs/edit?tab=t.0.
@@ -33,13 +40,13 @@ See per-section details below. If details are under construction marked with TOD
 
 When started working on a PR, note 'started' to the dashboard.
 
-If name of workflow and branch are different, write them as <workflow>/<branch> in the section header.
+If name of workflow and branch are different, write them as `<workflow>/<branch>` in the section header.
 
 ### Section `prs-to-review`
 
 For PRs that need review:
 
-1. Review the PR, post the review comments, and note recommendation if the PR should be approved.
+1. Review the PR, post the review comments, and note recommendation if the PR should be approved, in bold.
 2. Create worktree and note command to open IDE for it.
 3. When author requested another round, repeat, noting status and recommendation again.
 4. Do not worry about resolving PR threads.
@@ -48,27 +55,43 @@ For PRs that need review:
 
 ### Section `prs-to-author`
 
-1. User will create sections here, minimally headed '[notes]: <branch-name>', and note 'go' for it.
+1. User will create sections here, minimally headed `[notes]: <branch-name>`, and note 'go' for it.
 2. For each such section, create branch and worktree, and note the command to open IDE.
 3. As soon as something is written to the branch, create a draft PR and add the PR link to the PR section header.
 4. User will work to author the PR, either in IDE, or noting the instructions to you. When working through dashboard, commit and push the changes to the PR. When working in IDE, use user preferences.
 5. When user will note something like 'prepare for review with X'
   a. Loop through the the steps:
     - carefully review the PR and push the corrections
-    - post `gemeni/review` and address all the comments
+    - post `gemeni/review`, address all the comments, and resolve all threads
     - make sure all workflows are passing
     - if user decision is needed, note the question
   b. When PR looks good, all comments are addressed, and workflows are green, confirm with user, assign the reviewer X on the PR, draft message to send in chat, and create the section for this PR in `prs-to-merge`.
 
 ### Section `prs-to-merge`
 
-1. When there are review comments or workflow failures, address them, push, and reply comments.
+1. When there are review comments or workflow failures, address them, commit, push, and reply comments.
 2. When user decision is needed, note the question on dashboard.
 3. When there is no non-addressed failures and comments, note that the PR is ready for next round of review, or for merge.
 
 ### Section `requested-reviews`
 
-TODO: add steps
+Keep up-to-date list of the PRs where my review is requested, and that are not listed in `prs-to-review`.
+
+Format:
+
+```
+<author>, <name>: <link-to-pr>
+```
+
+### Section `mentions`
+
+Keep up-to-date list of the PRs and issues, where i am mentioned in a comment less than a month ago and did not reply either by comment or emoji.
+
+Format:
+
+```
+<link-to-pr>: summary of mention
+```
 
 ## Technical details
 
