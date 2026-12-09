@@ -8,7 +8,7 @@
 
 3. PR sections are headed with '<note>: [<link-to-pr>][, ][<branch-name>]'.
 
-4. After the header user and agent are adding very short notes (status/questions/instructions), prefixing them with '<agent: |user: >'.
+4. After the header user and agent are adding very short notes (status/questions/instructions), prefixing them with '<agent: |user: >', bolded, lower-cased (correct if upper-cased) .
 
 5. Agents prefixes all notes with day and time the note is created/noticed.
 
@@ -60,7 +60,9 @@ For PRs that need review:
 
 ### Section `prs-to-merge`
 
-TODO: add steps
+1. When there are review comments or workflow failures, address them, push, and reply comments.
+2. When user decision is needed, note the question on dashboard.
+3. When there is no non-addressed failures and comments, note that the PR is ready for next round of review, or for merge.
 
 ### Section `requested-reviews`
 
