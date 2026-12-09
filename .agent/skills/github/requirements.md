@@ -110,3 +110,14 @@ Format:
 1. When creating a branch to new PR, name it '<user>/<short-name-specified-by-user>', and push it to remote immediately.
 2. Delete branch as soon as branch on remote is deleted.
 
+### Notes
+
+When an action is required from user, not it in a separate line in format:
+
+```
+agent: 
+...
+!!! action required !!!: <instruction>
+```
+
+`!!! action required !!!` should be bold.

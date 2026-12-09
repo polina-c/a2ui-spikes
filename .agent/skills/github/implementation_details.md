@@ -15,6 +15,7 @@ The agent keeps this file. [requirements.md](requirements.md) belongs to the use
    - `updateTextStyle` on [E, E - 1 + len(T)) with `{"weightedFontFamily": {"fontFamily": "Courier New", "weight": 400}}` and `fields: "weightedFontFamily"`.
    - To replace an old IDE note in the same batch, delete it first. Work from the bottom of the doc up.
 7. Post each note as soon as the step it reports is done (worktree created, review posted), not in one batch at the end. The user follows the progress on the dashboard.
+8. When the user has to do something (send a message, decide, commit), end the agent note with a separate paragraph `!!! action required !!!: <instruction>`, in plain text, with one instruction per line. Insert it as its own paragraph right after the note's text, in the same edit. A question for the user counts as an action.
 
 ## Watching for user notes
 
