@@ -7,6 +7,8 @@
   - if yes, follow recommendation, and reply details
   - if no, explain why in reply
 
+**IDE**: VS Code
+
 ## Dashboard
 
 1. Interact with user via dashboard at https://docs.google.com/document/d/1QKU9wwnhL2nxDay-AIKW-RclwrQbq3DnansmpyYSCgs/edit?tab=t.0.
@@ -19,9 +21,9 @@
 
 5. Agents prefixes all notes with day and time the note is created/noticed.
 
-6. If user or agent want deeper discussion, they will open IDE (vscode or antigravity) and continue discussion here.
+6. If user or agent want deeper discussion, they will open IDE and continue discussion here.
 
-7. After creating worktree, agent should add a command to open the IDE for the worktree, to the PR section on dashboard, as sub-headers, one per IDE (vscode and antigravity), with font 'Courier New'. 
+7. After creating worktree, agent should add a command to open IDE for the worktree, to the PR section on dashboard, as sub-header, with font 'Courier New'. 
 
 8. If worktree does not exist locally, recreate it.
 
@@ -92,6 +94,34 @@ Format:
 ```
 <link-to-pr>: summary of mention
 ```
+
+### Section `assigned-for-triage`
+
+Keep up-to-date list of the PRs and issues, assigned to me with label
+`status: assigned-for-triage`.
+
+Format:
+
+```
+<link-to-pr>: <link to triage bot analysis>
+```
+
+### Section `stale-branches`
+
+Keep up-to-date list of my branches on remote, that have no commits in last month.
+
+Format:
+
+```
+<link-to-branch>: <date of last commit>, <link-to-pr and its state, or 'no PR'>
+```
+
+### Section `branches-to-delete`
+
+User lists here the branches to delete, one per line. Usually user moves the lines from `stale-branches`.
+
+1. Delete each listed branch on remote and locally, and remove its line.
+2. If the branch has open PR, do not delete it. Note the question first, because deleting the branch closes the PR.
 
 ## Technical details
 
