@@ -29,6 +29,8 @@
 
 9. Do not note which agent is working and keep implementation details agent-agnostic.
 
+10. If PR header contains P1, prioritize it
+
 ## Glossary for this skill
 
 - post: write on PR
