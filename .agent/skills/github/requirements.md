@@ -15,7 +15,9 @@
 
 2. The dashboard contains sections (described in [workflow](#workflow)). Each section contains a set of per-PR sub-sections, separated by empty line.
 
-3. PR sections are headed with '<note>: [<link-to-pr>][, ][<branch-name>]'. The header is styled 'Heading 3', so that each PR section can be collapsed. Sections are 'Heading 2'. Collapsing works because the dashboard is pageless.
+3. PR sections are headed with '<note>: [<link-to-pr>][, ][<branch-name>]: <very short status>'. The header is styled 'Heading 3', so that each PR section can be collapsed. Sections are 'Heading 2'. Collapsing works because the dashboard is pageless.
+  - When user adds a header, style it 'Heading 3' as soon as you see it.
+  - Keep the status up to date, so that a collapsed section still shows what is going on. Start it with '!!!' when an action is required from user.
 
 4. After the header user and agent are adding very short notes (status/questions/instructions), prefixing them with '<agent: |user: >', bolded, lower-cased (correct if upper-cased) .
 
@@ -61,6 +63,7 @@ For PRs that need review:
 
 1. User will create sections here, minimally headed `[notes]: <branch-name>`, and note 'go' for it.
 2. For each such section, create branch and worktree, and note the command to open IDE.
+  - If the header links an existing PR, in any repo, do not wait for 'go': create worktree for the PR's branch, note the command to open IDE, and note the state of the PR (conflicts, failing workflows, comments to address).
 3. As soon as something is written to the branch, create a draft PR and add the PR link to the PR section header.
 4. User will work to author the PR, either in IDE, or noting the instructions to you. When working through dashboard, commit and push the changes to the PR. When working in IDE, use user preferences.
 5. When user will note something like 'prepare for review with X'
