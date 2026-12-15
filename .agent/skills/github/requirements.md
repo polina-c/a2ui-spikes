@@ -89,7 +89,10 @@ Format:
 
 ### Section `mentions`
 
-Keep up-to-date list of the PRs and issues, where i am mentioned in a comment less than a month ago and did not reply either by comment or emoji.
+Keep up-to-date list of the PRs and issues, where:
+
+1. I am mentioned in a comment less than a month ago and did not reply either by comment or emoji.
+2. There is someone's comment on an open issue or PR assigned to me
 
 Format:
 

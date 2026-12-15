@@ -53,9 +53,12 @@ while read -r repo n url; do
 done
 
 echo "== mentions"
-gh search issues --mentions=@me --include-prs --updated=">=$(date -v-1m +%Y-%m-%d)" --limit 200 \
-  --json url,updatedAt -q '.[]|"\(.url) \(.updatedAt)"' |
-python3 "$HERE/mentions.py" "$ME" "$MONTH_AGO" "$STATE/mentions_cache.json"
+{
+  gh search issues --mentions=@me --include-prs --updated=">=$(date -v-1m +%Y-%m-%d)" --limit 200 \
+    --json url,updatedAt -q '.[]|"\(.url) \(.updatedAt) mention"'
+  gh search issues --assignee=@me --include-prs --updated=">=$(date -v-1m +%Y-%m-%d)" --limit 200 \
+    --json url,updatedAt -q '.[]|"\(.url) \(.updatedAt) assigned"'
+} | python3 "$HERE/mentions.py" "$ME" "$MONTH_AGO" "$STATE/mentions_cache.json"
 
 echo "== stale-branches (branch | last commit | newest PR)"
 python3 "$HERE/stale_branches.py" "$(git remote get-url origin | sed -E 's#^.*github\.com[:/]##; s#\.git$##')" "$ME" "$MONTH_AGO"
