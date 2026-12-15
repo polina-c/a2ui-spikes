@@ -56,7 +56,7 @@ echo "== mentions"
 {
   gh search issues --mentions=@me --include-prs --updated=">=$(date -v-1m +%Y-%m-%d)" --limit 200 \
     --json url,updatedAt -q '.[]|"\(.url) \(.updatedAt) mention"'
-  gh search issues --assignee=@me --include-prs --updated=">=$(date -v-1m +%Y-%m-%d)" --limit 200 \
+  gh search issues --assignee=@me --include-prs --state=open --updated=">=$(date -v-1m +%Y-%m-%d)" --limit 200 \
     --json url,updatedAt -q '.[]|"\(.url) \(.updatedAt) assigned"'
 } | python3 "$HERE/mentions.py" "$ME" "$MONTH_AGO" "$STATE/mentions_cache.json"
 

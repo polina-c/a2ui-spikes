@@ -15,7 +15,7 @@
 
 2. The dashboard contains sections (described in [workflow](#workflow)). Each section contains a set of per-PR sub-sections, separated by empty line.
 
-3. PR sections are headed with '<note>: [<link-to-pr>][, ][<branch-name>]'.
+3. PR sections are headed with '<note>: [<link-to-pr>][, ][<branch-name>]'. The header is styled 'Heading 3', so that each PR section can be collapsed. Sections are 'Heading 2'. Collapsing works because the dashboard is pageless.
 
 4. After the header user and agent are adding very short notes (status/questions/instructions), prefixing them with '<agent: |user: >', bolded, lower-cased (correct if upper-cased) .
 

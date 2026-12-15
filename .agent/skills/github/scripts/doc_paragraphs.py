@@ -4,7 +4,8 @@
 Usage: doc_paragraphs.py <documents.get JSON file> [<state-dir>]
 
 Prints the revision ID, then one line per paragraph: start index, end index, flags and text.
-Flags: H = heading, b = the first run is bold, U = a user note that needs its prefix rewritten
+Flags: 2 or 3 = a heading of that level (2 for a section, 3 for a PR in it), H = another heading,
+b = the first run is bold, U = a user note that needs its prefix rewritten
 (not bold, not lower-case, or without a time).
 With <state-dir>, also prints a diff with the paragraphs of the last run, and saves this run.
 """
@@ -35,9 +36,10 @@ def main():
         runs = [e for e in para["elements"] if "textRun" in e]
         text = "".join(e["textRun"]["content"] for e in runs).rstrip("\n").replace("\u000b", "\\v")
         first = runs[0]["textRun"] if runs else {"content": "", "textStyle": {}}
-        heading = para["paragraphStyle"].get("namedStyleType", "").startswith("HEADING")
+        style = para["paragraphStyle"].get("namedStyleType", "")
+        level = style[-1] if style.startswith("HEADING_") else ("H" if style in ("TITLE", "SUBTITLE") else "-")
         bold = bool(first.get("textStyle", {}).get("bold"))
-        flags = ("H" if heading else "-") + ("b" if bold else "-")
+        flags = level + ("b" if bold else "-")
         if re.match(r"\s*user:", text, re.I):
             ok = bold and first["content"].startswith("user:") and re.match(
                 r"user: [A-Z][a-z]{2} \d{1,2} \d{2}:\d{2}", text)
