@@ -119,7 +119,7 @@ The agent keeps this file. [requirements.md](requirements.md) belongs to the use
 
 ## Authoring PRs
 
-1. Start a new section in the pass that first sees it, without waiting for `go`. requirements.md item 1 says the user notes `go`, but on Dec 16 the agent asked for `go` on a new section and the user answered on the dashboard: "why are you asking? The skill should say to just do it". Create the branch and worktree, add the `code` line right under the header, post the started note, and set the status to `no commits yet`.
+1. Start a new section in the pass that first sees it, without waiting for `go`. Until Dec 16 requirements.md asked the user to note `go`. Then the agent asked for `go` on a new section, and the user answered on the dashboard: "why are you asking? The skill should say to just do it", and asked to fix requirements.md, which now says not to wait. Create the branch and worktree, add the `code` line right under the header, post the started note, and set the status to `no commits yet`.
 2. A section can also start from a request in the chat. Say in the started note what started it.
 3. `<user>` in branch names is the GitHub login: `gh api user -q .login` (`polina-c`). A section headed `: samples` gets branch `polina-c/samples`. Check that the name is free locally and on `origin` first.
 4. Create the branch from `origin/main` with its worktree in one step: `git worktree add --no-track -b <branch> ../<branch> origin/main`, run from `main/`. Until a PR exists there's no number for the `<PR-number>_<branch>` name, so name the folder like the branch, as the repo's own worktree rules do.
