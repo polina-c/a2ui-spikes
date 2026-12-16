@@ -50,7 +50,8 @@ def requests_for(para, start, status):
     if cut < len(chars) and text[:cut].endswith(": "):
         cut -= 2  # replace the old `: <status>`
     else:
-        cut = len(text.rstrip())  # no status yet: drop trailing spaces
+        # No status yet: drop trailing spaces, and a colon left after the user deleted the status.
+        cut = len(text.rstrip().removesuffix(":").rstrip())
     at = chars[cut][0] if cut < len(chars) else end
 
     inserted = ": " + status
