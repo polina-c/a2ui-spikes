@@ -9,6 +9,12 @@
 
 **IDE**: VS Code
 
+**open PR**:
+  Open IDE for the PR in the related worktree and branch.
+
+**save**:
+  Save changes by committing and pushing them to upstream remote. 
+
 ## Dashboard
 
 1. Interact with user via dashboard at https://docs.google.com/document/d/1QKU9wwnhL2nxDay-AIKW-RclwrQbq3DnansmpyYSCgs/edit?tab=t.0.
@@ -19,7 +25,7 @@
   - When user adds a header, style it 'Heading 3' as soon as you see it.
   - Keep the status up to date, so that a collapsed section still shows what is going on. Start it with '!!!' when an action is required from user.
 
-4. After the header user and agent are adding very short notes (status/questions/instructions), prefixing them with '<agent: |user: >', bolded, lower-cased (correct if upper-cased) .
+4. After the header user and agent are adding very short notes (status/questions/instructions), prefixing them with '<agent: |user: >', bolded, lower-cased (correct if upper-cased).
 
 5. Agents prefixes all notes with day and time the note is created/noticed.
 
@@ -31,7 +37,7 @@
 
 9. Do not note which agent is working and keep implementation details agent-agnostic.
 
-10. If PR header contains P1, prioritize it
+10. If PR header contains "P1", prioritize it
 
 11. On the top update `Last check: <start> <in-process|done>`
 
@@ -132,6 +138,12 @@ User lists here the branches to delete, one per line. Usually user moves the lin
 
 1. Delete each listed branch on remote and locally, and remove its line.
 2. If the branch has open PR, do not delete it. Note the question first, because deleting the branch closes the PR.
+
+### Section `to-auto-save`
+
+User lists here repos or repos/branches.
+
+Save changes to remote in these repos without confirming with user. 
 
 ## Technical details
 
