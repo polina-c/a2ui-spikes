@@ -28,7 +28,9 @@ mkdir -p "$W"
 for f in requirements.last.md mentions_cache.json; do
   [ -f "$W/$f" ] || [ ! -f "$STATE/$f" ] || cp "$STATE/$f" "$W/$f"
 done
-SINCE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+# WATCH_SINCE (ISO time) makes the snapshots include events from that time on, so a restarted
+# watch can show what arrived while no watch ran. It defaults to the start time.
+SINCE=${WATCH_SINCE:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}
 
 snapshot() {
   bash "$HERE/pass.sh" "$W" "$MAIN" "${BRANCHES[@]}" 2>&1 \
