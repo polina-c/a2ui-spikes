@@ -26,9 +26,16 @@ cp "$REQ" "$STATE/requirements.last.md"
 cd "$MAIN" || exit 1
 git fetch --all --prune -q 2>&1 | tail -3
 
-echo "== authored branches: commits ahead of origin/main"
+echo "== authored branches: commits ahead of origin/main, newest PR"
+# The PR is looked up by the branch name, so a PR the user opens shows up in the next pass and
+# gets linked in its header right away.
 for b in "$@"; do
-  echo "$b: $(git rev-list --count "origin/main..origin/$b" 2>&1 | tail -1), head $(git rev-parse --short "origin/$b" 2>/dev/null)"
+  pr=$(gh pr list --head "$b" --state all --limit 1 --json url,state -q '.[] | .url + " " + .state' 2>/dev/null)
+  if git rev-parse -q --verify "origin/$b" >/dev/null; then
+    echo "$b: $(git rev-list --count "origin/main..origin/$b"), head $(git rev-parse --short "origin/$b"), ${pr:-no PR}"
+  else
+    echo "$b: remote branch gone, ${pr:-no PR}"
+  fi
 done
 
 echo "== worktrees (path | branch | modified or untracked files)"
