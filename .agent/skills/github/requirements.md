@@ -33,6 +33,8 @@
 
 10. If PR header contains P1, prioritize it
 
+11. On the top update `Last check: <start> <in-process|done>`
+
 ## Glossary for this skill
 
 - post: write on PR
